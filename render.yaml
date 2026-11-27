@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: keith-guo-cms-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: keith-guo-content
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATA_DIR
+        value: /var/data
+      - key: SITE_ORIGIN
+        value: https://keithguo.chickencop.com
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
